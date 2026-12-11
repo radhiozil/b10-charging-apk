@@ -58,7 +58,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Period label (e.g., DEC 26 or TNB 24 NOV - 23 DEC) -->
+    <!-- Period label -->
     <TextView
         android:id="@+id/tv_period"
         android:layout_width="match_parent"
@@ -129,14 +129,14 @@
         android:textColor="#64748B"
         android:textSize="12sp" />
 
-    <!-- Spacer -->
-    <View
+    <!-- Spacer (TextView used because RemoteViews blocks <View>) -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Divider -->
-    <View
+    <!-- Divider (TextView used because RemoteViews blocks <View>) -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="6dp"
