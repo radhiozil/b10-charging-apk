@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="10dp">
 
     <!-- Top header: B10 + bolt on left, two-dot mode toggle on right -->
     <LinearLayout
@@ -15,8 +15,8 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
             android:contentDescription="Bolt"
             android:src="@drawable/ic_bolt_emerald" />
 
@@ -25,9 +25,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
             android:layout_weight="1"
+            android:maxLines="1"
             android:text="B10"
             android:textColor="#0F172A"
-            android:textSize="17sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -36,23 +37,23 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingTop="4dp"
+            android:paddingStart="8dp"
+            android:paddingTop="3dp"
             android:paddingEnd="2dp"
-            android:paddingBottom="4dp">
+            android:paddingBottom="3dp">
 
             <ImageView
                 android:id="@+id/dot_month"
-                android:layout_width="7dp"
-                android:layout_height="7dp"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
                 android:contentDescription="Month view"
                 android:src="@drawable/dot_active" />
 
             <ImageView
                 android:id="@+id/dot_cycle"
-                android:layout_width="7dp"
-                android:layout_height="7dp"
-                android:layout_marginStart="5dp"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginStart="4dp"
                 android:contentDescription="TNB cycle view"
                 android:src="@drawable/dot_inactive" />
         </LinearLayout>
@@ -63,27 +64,26 @@
         android:id="@+id/tv_period"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="1dp"
         android:ellipsize="end"
         android:maxLines="1"
         android:text="TAP SYNC IN APP"
         android:textColor="#64748B"
-        android:textSize="11sp"
+        android:textSize="10sp"
         android:textStyle="bold" />
 
-    <!-- Big kWh row -->
+    <!-- Big kWh row (single line, no top clipping) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="bottom"
+        android:layout_marginTop="3dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
             android:layout_marginEnd="2dp"
-            android:layout_marginBottom="4dp"
             android:contentDescription="Energy"
             android:src="@drawable/ic_bolt_emerald" />
 
@@ -91,20 +91,20 @@
             android:id="@+id/tv_kwh"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:includeFontPadding="false"
+            android:maxLines="1"
             android:text="0.0"
             android:textColor="#059669"
-            android:textSize="28sp"
+            android:textSize="21sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="2dp"
+            android:layout_marginStart="3dp"
+            android:maxLines="1"
             android:text="kWh"
             android:textColor="#64748B"
-            android:textSize="13sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -113,10 +113,11 @@
         android:id="@+id/tv_cost"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
         android:text="RM 0.00"
         android:textColor="#0F172A"
-        android:textSize="16sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 
     <!-- Sessions -->
@@ -124,23 +125,23 @@
         android:id="@+id/tv_sessions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="1dp"
+        android:maxLines="1"
         android:text="0 sessions"
         android:textColor="#64748B"
-        android:textSize="12sp" />
+        android:textSize="11sp" />
 
-    <!-- Spacer (TextView used because RemoteViews blocks <View>) -->
+    <!-- Spacer -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Divider (TextView used because RemoteViews blocks <View>) -->
+    <!-- Divider -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
         android:background="#E2E8F0" />
 
     <!-- Lifetime footer -->
@@ -152,19 +153,21 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:maxLines="1"
             android:text="Lifetime "
             android:textColor="#64748B"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
 
         <TextView
             android:id="@+id/tv_lifetime"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="0.0 kWh"
             android:textColor="#0F172A"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
