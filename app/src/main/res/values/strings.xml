@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">B10 EV Log</string>
+    <string name="widget_name">B10 Charging</string>
+    <string name="widget_description">Monthly and TNB bill cycle EV charging totals</string>
+</resources>
