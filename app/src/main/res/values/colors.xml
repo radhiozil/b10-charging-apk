@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg_mint">#F5F9F7</color>
+    <color name="nav_bar_bg">#FFFFFF</color>
     <color name="card_white">#FFFFFF</color>
     <color name="emerald">#059669</color>
+    <color name="emerald_soft">#ECFDF5</color>
     <color name="charcoal">#0F172A</color>
     <color name="slate_sub">#64748B</color>
     <color name="divider">#E2E8F0</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_stroke">#E2E8F0</color>
+    <color name="widget_pill_bg">#F1F5F9</color>
+    <color name="widget_text_primary">#0F172A</color>
+    <color name="widget_text_secondary">#64748B</color>
+    <color name="widget_accent">#059669</color>
+    <color name="widget_divider">#E2E8F0</color>
+    <color name="widget_dot_inactive">#94A3B8</color>
 </resources>

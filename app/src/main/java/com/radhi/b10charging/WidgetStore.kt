@@ -12,7 +12,8 @@ data class WidgetData(
     val cKwh: String,
     val cCost: String,
     val cSess: Int,
-    val lifeKwh: String
+    val lifeKwh: String,
+    val syncedAt: String
 )
 
 object WidgetStore {
@@ -28,7 +29,8 @@ object WidgetStore {
         cKwh: String,
         cCost: String,
         cSess: Int,
-        lifeKwh: String
+        lifeKwh: String,
+        syncedAt: String = ""
     ) {
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE).edit()
             .putString("mLabel", mLabel)
@@ -40,6 +42,7 @@ object WidgetStore {
             .putString("cCost", cCost)
             .putInt("cSess", cSess)
             .putString("lifeKwh", lifeKwh)
+            .putString("syncedAt", syncedAt)
             .apply()
     }
 
@@ -62,7 +65,8 @@ object WidgetStore {
             cKwh = prefs.getString("cKwh", "0.0") ?: "0.0",
             cCost = prefs.getString("cCost", "0.00") ?: "0.00",
             cSess = prefs.getInt("cSess", 0),
-            lifeKwh = prefs.getString("lifeKwh", "0.0") ?: "0.0"
+            lifeKwh = prefs.getString("lifeKwh", "0.0") ?: "0.0",
+            syncedAt = prefs.getString("syncedAt", "") ?: ""
         )
     }
 }

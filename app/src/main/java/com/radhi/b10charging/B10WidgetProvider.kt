@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.view.View
 import android.widget.RemoteViews
 
 class B10WidgetProvider : AppWidgetProvider() {
@@ -64,6 +65,13 @@ class B10WidgetProvider : AppWidgetProvider() {
             )
             views.setTextViewText(R.id.tv_lifetime, "${d.lifeKwh} kWh")
 
+            if (d.syncedAt.isNotEmpty()) {
+                views.setTextViewText(R.id.tv_synced, d.syncedAt)
+                views.setViewVisibility(R.id.tv_synced, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.tv_synced, View.GONE)
+            }
+
             views.setImageViewResource(
                 R.id.dot_month,
                 if (isCycle) R.drawable.dot_inactive else R.drawable.dot_active
@@ -73,7 +81,7 @@ class B10WidgetProvider : AppWidgetProvider() {
                 if (isCycle) R.drawable.dot_active else R.drawable.dot_inactive
             )
 
-            // Tap card body -> launch B10 Charging web app
+            // Tap card body -> launch B10 Charging TWA
             val launchIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
@@ -85,7 +93,7 @@ class B10WidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, launchPending)
 
-            // Tap top-right dots -> toggle Calendar Month / TNB Bill Cycle
+            // Tap dots pill OR period label -> toggle Calendar Month / TNB Bill Cycle
             val toggleIntent = Intent(context, B10WidgetProvider::class.java).apply {
                 action = ACTION_TOGGLE_MODE
             }
@@ -96,6 +104,7 @@ class B10WidgetProvider : AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_toggle, togglePending)
+            views.setOnClickPendingIntent(R.id.tv_period, togglePending)
 
             manager.updateAppWidget(widgetId, views)
         }

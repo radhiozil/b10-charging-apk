@@ -3,4 +3,15 @@
     <string name="app_name">B10 EV Log</string>
     <string name="widget_name">B10 Charging</string>
     <string name="widget_description">Monthly and TNB bill cycle EV charging totals</string>
+    <string name="launch_url" translatable="false">https://radhiozil.github.io/b10-charging/?source=twa</string>
+    <string name="provider_authority" translatable="false">com.radhi.b10charging.fileprovider</string>
+    <string name="asset_statements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {
+                \"namespace\": \"web\",
+                \"site\": \"https://radhiozil.github.io\"
+            }
+        }]
+    </string>
 </resources>

@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="12dp">
 
-    <!-- Top header: B10 + bolt on left, two-dot mode toggle on right -->
+    <!-- Top header: B10 + bolt on left, generous pill toggle on right -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -23,11 +23,11 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="3dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:maxLines="1"
             android:text="B10"
-            android:textColor="#0F172A"
+            android:textColor="@color/widget_text_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -35,31 +35,34 @@
             android:id="@+id/widget_toggle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:background="@drawable/widget_toggle_pill"
+            android:gravity="center"
+            android:minWidth="40dp"
+            android:minHeight="24dp"
             android:orientation="horizontal"
-            android:paddingStart="8dp"
-            android:paddingTop="3dp"
-            android:paddingEnd="2dp"
-            android:paddingBottom="3dp">
+            android:paddingStart="10dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="6dp">
 
             <ImageView
                 android:id="@+id/dot_month"
-                android:layout_width="6dp"
-                android:layout_height="6dp"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
                 android:contentDescription="Month view"
                 android:src="@drawable/dot_active" />
 
             <ImageView
                 android:id="@+id/dot_cycle"
-                android:layout_width="6dp"
-                android:layout_height="6dp"
-                android:layout_marginStart="4dp"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:layout_marginStart="6dp"
                 android:contentDescription="TNB cycle view"
                 android:src="@drawable/dot_inactive" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Period label -->
+    <!-- Period label (also toggles view when tapped) -->
     <TextView
         android:id="@+id/tv_period"
         android:layout_width="match_parent"
@@ -67,16 +70,18 @@
         android:layout_marginTop="1dp"
         android:ellipsize="end"
         android:maxLines="1"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
         android:text="TAP SYNC IN APP"
-        android:textColor="#64748B"
+        android:textColor="@color/widget_text_secondary"
         android:textSize="10sp"
         android:textStyle="bold" />
 
-    <!-- Big kWh row (single line, no top clipping) -->
+    <!-- Big kWh row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -93,7 +98,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:text="0.0"
-            android:textColor="#059669"
+            android:textColor="@color/widget_accent"
             android:textSize="21sp"
             android:textStyle="bold" />
 
@@ -103,7 +108,7 @@
             android:layout_marginStart="3dp"
             android:maxLines="1"
             android:text="kWh"
-            android:textColor="#64748B"
+            android:textColor="@color/widget_text_secondary"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -116,7 +121,7 @@
         android:layout_marginTop="2dp"
         android:maxLines="1"
         android:text="RM 0.00"
-        android:textColor="#0F172A"
+        android:textColor="@color/widget_text_primary"
         android:textSize="14sp"
         android:textStyle="bold" />
 
@@ -127,7 +132,7 @@
         android:layout_height="wrap_content"
         android:maxLines="1"
         android:text="0 sessions"
-        android:textColor="#64748B"
+        android:textColor="@color/widget_text_secondary"
         android:textSize="11sp" />
 
     <!-- Spacer -->
@@ -142,20 +147,21 @@
         android:layout_height="1dp"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
-        android:background="#E2E8F0" />
+        android:background="@color/widget_divider" />
 
-    <!-- Lifetime footer -->
+    <!-- Lifetime + Synced footer -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:text="Lifetime "
-            android:textColor="#64748B"
+            android:text="Life "
+            android:textColor="@color/widget_text_secondary"
             android:textSize="10sp" />
 
         <TextView
@@ -166,8 +172,19 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="0.0 kWh"
-            android:textColor="#0F172A"
+            android:textColor="@color/widget_text_primary"
             android:textSize="10sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_synced"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="9sp"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

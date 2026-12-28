@@ -2,7 +2,12 @@
 <resources>
     <style name="Theme.B10Charging" parent="android:Theme.DeviceDefault.Light.NoActionBar">
         <item name="android:statusBarColor">@color/bg_mint</item>
+        <item name="android:navigationBarColor">@color/nav_bar_bg</item>
         <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.B10Charging.Splash" parent="Theme.B10Charging">
+        <item name="android:windowBackground">@color/bg_mint</item>
     </style>
 
     <style name="Theme.B10Charging.NoDisplay" parent="android:Theme.Translucent.NoTitleBar">
