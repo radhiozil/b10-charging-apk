@@ -106,6 +106,18 @@ class B10WidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_toggle, togglePending)
             views.setOnClickPendingIntent(R.id.tv_period, togglePending)
 
+            // Tap camera icon -> one-tap receipt photo picker -> auto-scan in B10 EV Log
+            val scanIntent = Intent(context, ScanShortcutActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            val scanPending = PendingIntent.getActivity(
+                context,
+                2,
+                scanIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_scan, scanPending)
+
             manager.updateAppWidget(widgetId, views)
         }
     }

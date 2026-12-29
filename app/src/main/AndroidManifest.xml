@@ -116,6 +116,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ScanShortcutActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.B10Charging.NoDisplay" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="@string/provider_authority"
